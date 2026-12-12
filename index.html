@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TutorYa | Tutores universitarios verificados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 1. NAVBAR -->
+  <header class="navbar">
+    <a href="#inicio" class="logo">TutorYa</a>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="hamburguesa" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </label>
+    <nav class="menu">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#tutores">Tutores</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#para-tutores">Para tutores</a>
+      <a href="#registro" class="btn btn-cta">Regístrate</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <h1>Aprueba ese curso con un tutor verificado</h1>
+        <p>Encuentra tutores de Cálculo, Física y Programación con precios claros, reseñas reales y reserva en minutos.</p>
+        <form class="buscador" id="cursos" onsubmit="return false;">
+          <label for="curso" class="oculto">Curso</label>
+          <input type="text" id="curso" placeholder="¿Qué curso necesitas?">
+          <button type="submit" class="btn btn-cta">Buscar</button>
+        </form>
+      </div>
+      <img src="https://placehold.co/520x360/0F4C81/F5F7FA?text=Estudiante+con+tutor" alt="Estudiante recibiendo una tutoría">
+    </section>
+
+    <!-- 3. CÓMO FUNCIONA -->
+    <section class="seccion" id="como-funciona">
+      <h2>¿Cómo funciona?</h2>
+      <div class="pasos">
+        <article class="paso"><span class="num">1</span><h3>Busca</h3><p>Escribe el curso que necesitas reforzar.</p></article>
+        <article class="paso"><span class="num">2</span><h3>Elige</h3><p>Compara tutores por precio, reseñas y modalidad.</p></article>
+        <article class="paso"><span class="num">3</span><h3>Reserva</h3><p>Escoge el horario y confirma tu clase.</p></article>
+      </div>
+    </section>
+
+    <!-- 4. TUTORES DESTACADOS -->
+    <section class="seccion" id="tutores">
+      <h2>Tutores destacados</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="https://placehold.co/120x120/DCE7F2/0F4C81?text=Ana" alt="Foto de la tutora Ana Torres">
+          <h3>Ana Torres <span class="verificado">Verificado</span></h3>
+          <p class="curso">Cálculo I y II · Virtual</p>
+          <p class="rating">★★★★★ 5.0 (48 reseñas)</p>
+          <p class="precio">S/30 por hora</p>
+          <a href="#registro" class="btn btn-cta">Reserva tu tutor</a>
+        </article>
+        <article class="card">
+          <img src="https://placehold.co/120x120/DCE7F2/0F4C81?text=Luis" alt="Foto del tutor Luis Rojas">
+          <h3>Luis Rojas <span class="verificado">Verificado</span></h3>
+          <p class="curso">Física I · Presencial</p>
+          <p class="rating">★★★★☆ 4.8 (32 reseñas)</p>
+          <p class="precio">S/35 por hora</p>
+          <a href="#registro" class="btn btn-cta">Reserva tu tutor</a>
+        </article>
+        <article class="card">
+          <img src="https://placehold.co/120x120/DCE7F2/0F4C81?text=Sofia" alt="Foto de la tutora Sofía Díaz">
+          <h3>Sofía Díaz <span class="verificado">Verificado</span></h3>
+          <p class="curso">Programación · Virtual</p>
+          <p class="rating">★★★★★ 4.9 (57 reseñas)</p>
+          <p class="precio">S/40 por hora</p>
+          <a href="#registro" class="btn btn-cta">Reserva tu tutor</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. TESTIMONIOS -->
+    <section class="seccion testimonios" id="para-tutores">
+      <h2>Lo que dicen los estudiantes</h2>
+      <div class="cards">
+        <blockquote>“Aprobé Cálculo gracias a Ana. Reservar fue rapidísimo.” <cite>— Valeria, Ingeniería</cite></blockquote>
+        <blockquote>“Por fin un tutor confiable y con precio claro.” <cite>— Diego, Sistemas</cite></blockquote>
+      </div>
+      <a href="#registro" class="btn btn-cta btn-grande" id="registro">Reserva tu tutor</a>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="footer">
+    <p class="logo">TutorYa</p>
+    <nav>
+      <a href="#">Nosotros</a>
+      <a href="#">Términos</a>
+      <a href="#">Contacto</a>
+      <a href="#">Instagram</a>
+    </nav>
+    <p>&copy; 2026 TutorYa. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- CTA fijo (solo se ve en móvil) -->
+  <a href="#registro" class="btn btn-cta cta-fijo">Reserva tu tutor</a>
+
+</body>
+</html>

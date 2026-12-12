@@ -1,0 +1,121 @@
+/* ===== Paleta 60-30-10 =====
+   60% fondo:    #F5F7FA
+   30% primario: #0F4C81 (navbar, títulos, footer)
+   10% acento:   #F2A900 (solo botones / CTA)
+   Títulos: Poppins · Texto: Inter
+*/
+:root {
+  --fondo: #F5F7FA;
+  --primario: #0F4C81;
+  --acento: #F2A900;
+  --suave: #DCE7F2;
+  --texto: #1F2933;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+h1, h2, h3, .logo { font-family: 'Poppins', Arial, sans-serif; color: var(--primario); }
+a { text-decoration: none; }
+.oculto { position: absolute; left: -9999px; }
+
+/* ===== Botones ===== */
+.btn { display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; border: none; cursor: pointer; }
+.btn-cta { background: var(--acento); color: #1F2933; }
+.btn-cta:hover { filter: brightness(0.92); }
+.btn-grande { margin-top: 24px; padding: 14px 28px; font-size: 1.05rem; }
+
+/* ===== 1. Navbar ===== */
+.navbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 6%;
+  background: var(--primario);
+}
+.navbar .logo { color: #fff; font-size: 1.5rem; font-weight: 700; }
+.menu { display: flex; align-items: center; gap: 24px; }
+.menu a { color: #fff; font-weight: 600; }
+.menu a.btn-cta { color: #1F2933; }
+.menu-toggle, .hamburguesa { display: none; }
+
+/* ===== 2. Hero ===== */
+.hero {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  padding: 60px 6%;
+}
+.hero h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 14px; }
+.hero p { margin-bottom: 22px; }
+.hero img { width: 100%; border-radius: 16px; }
+.buscador { display: flex; gap: 10px; }
+.buscador input {
+  flex: 1; padding: 12px 14px; border: 2px solid var(--suave); border-radius: 8px; font-size: 1rem;
+}
+.buscador input:focus { outline: none; border-color: var(--primario); }
+
+/* ===== Secciones ===== */
+.seccion { padding: 50px 6%; text-align: center; }
+.seccion h2 { font-size: 1.8rem; margin-bottom: 28px; }
+
+/* ===== 3. Cómo funciona ===== */
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.paso { background: #fff; padding: 26px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--primario); color: #fff; font-weight: 700; margin-bottom: 10px;
+}
+
+/* ===== 4. Cards de tutores ===== */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.card img { width: 96px; height: 96px; border-radius: 50%; margin-bottom: 10px; }
+.card h3 { font-size: 1.1rem; }
+.verificado {
+  display: inline-block; font-size: .7rem; font-family: 'Inter', Arial, sans-serif;
+  background: var(--suave); color: var(--primario); padding: 2px 8px; border-radius: 12px; vertical-align: middle;
+}
+.curso { color: #52606D; font-size: .9rem; }
+.rating { color: #B7791F; margin: 4px 0; }
+.precio { font-weight: 700; color: var(--primario); margin-bottom: 14px; }
+
+/* ===== 5. Testimonios ===== */
+.testimonios .cards { grid-template-columns: repeat(2, 1fr); }
+blockquote { background: #fff; padding: 22px; border-left: 5px solid var(--primario); border-radius: 8px; text-align: left; font-style: italic; }
+cite { display: block; margin-top: 8px; font-style: normal; font-weight: 600; color: var(--primario); }
+
+/* ===== 6. Footer ===== */
+.footer { background: var(--primario); color: #fff; text-align: center; padding: 30px 6%; }
+.footer .logo { color: #fff; font-size: 1.3rem; }
+.footer nav { display: flex; justify-content: center; gap: 22px; margin: 10px 0; flex-wrap: wrap; }
+.footer a { color: #fff; }
+
+.cta-fijo { display: none; }
+
+/* ===== Versión móvil (menos de 768px) ===== */
+@media (max-width: 768px) {
+  .hamburguesa { display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburguesa span { width: 26px; height: 3px; background: #fff; border-radius: 2px; }
+  .menu {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 14px; padding: 18px; background: var(--primario);
+  }
+  .menu-toggle:checked ~ .menu { display: flex; }
+
+  .hero { grid-template-columns: 1fr; padding: 36px 6%; text-align: center; }
+  .hero h1 { font-size: 1.8rem; }
+  .buscador { flex-direction: column; }
+
+  .pasos, .cards, .testimonios .cards { grid-template-columns: 1fr; }
+
+  body { padding-bottom: 70px; }
+  .cta-fijo {
+    display: block; position: fixed; left: 12px; right: 12px; bottom: 12px;
+    text-align: center; padding: 14px; z-index: 20; box-shadow: 0 4px 12px rgba(0,0,0,.2);
+  }
+}
